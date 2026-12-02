@@ -22,3 +22,7 @@ https://localhost:3000 {
   reverse_proxy 127.0.0.1:3100
 }
 ```
+
+## Add to an existing application
+
+Use the SSR adapter and middleware from astro.config.mjs and src/middleware.js. Copy the route handlers in src/pages and the server dependency from package.json. Apply the same session check to every protected page and keep the credential in the server environment.
