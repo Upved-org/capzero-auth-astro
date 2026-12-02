@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.data/
+certificates/
+*.pem
+*.key
+*.sqlite*
+dist/
+.output/
+.nuxt/
+.astro/
+.tanstack/
+.react-router/
+Caddyfile

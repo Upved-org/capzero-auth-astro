@@ -1,0 +1,4 @@
+---
+const customer=Astro.locals.customer;
+---
+<!doctype html><html lang="en"><head><title>Your account</title></head><body><main><h1>Your account</h1><p>Signed in as <code>{customer.subject}</code></p><a href="/api/me">Call the protected API</a><form method="post" action="/refresh"><button>Refresh session</button></form><form method="post" action="/logout"><button>Sign out</button></form></main></body></html>

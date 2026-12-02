@@ -1,0 +1,21 @@
+{
+  "name": "capzero-auth-astro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dev": "astro dev --host 127.0.0.1 --port 3100",
+    "build": "astro build",
+    "start": "node ./dist/server/entry.mjs"
+  },
+  "dependencies": {
+    "capzero-auth-express": "https://codeload.github.com/Upved-org/capzero-auth-express/tar.gz/a6e09d9ec0bc68f790fdc3f3febc018f4e47b2fa",
+    "astro": "7.4.14",
+    "@astrojs/node": "11.1.15"
+  }
+}
