@@ -6,7 +6,7 @@ Astro middleware checks the live session before rendering the protected account 
 2. In CapZero Auth, register a development application. Use `https://localhost:3000/callback`, `https://localhost:3000/signed-out` and `https://localhost:3000/api/me`. Copy `.env.example` to `.env` and enter the issuer, client ID and API resource.
 3. Confirm the resource-server credential in the workspace with MFA. Put its ID and value in the server environment only. In Customers, invite an inbox you control.
 4. Put a trusted development TLS proxy at https://localhost:3000 forwarding to the loopback server on port 3100. Preserve the browser Origin header. Run `npm run dev`.
-5. Open `https://localhost:3000`, select **Sign in**, enter the code and call the protected API. **Refresh session** rotates the grant. **Sign out** revokes it. A suspended customer's next protected request is denied.
+5. Open `https://localhost:3000`, select **Sign in**, enter the code and call the protected API. **Refresh session** rotates the grant. **Sign out** revokes it. Revocation denies the next protected request. Use the sign-in button on the denied account page to authorize again in the same browser. When the issuer is unavailable, retry after it recovers.
 
 Production needs its own CapZero registration, verified account and sender domains, server credential, and HTTPS front end. Keep cookies, authorization headers and callback query strings out of server logs. The sample API stores opaque sessions in SQLite on a single persistent Node instance. For multiple instances, share a transactional store. The server helper comes from the [public Express integration](https://github.com/Upved-org/capzero-auth-express) at the revision pinned in the lockfile.
 
