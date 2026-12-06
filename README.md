@@ -2,9 +2,11 @@
 
 Astro middleware checks the live session before rendering the protected account page. An independent check protects the JSON API. Both use the registered server credential.
 
+[Open the CapZero Auth quickstart](https://docs.capzero.ai/auth/web-quickstarts/#astro)
+
 1. Install Node.js 24 or later and run `npm ci`.
-2. In CapZero Auth, register a development application. Use `https://localhost:3000/callback`, `https://localhost:3000/signed-out` and `https://localhost:3000/api/me`. Copy `.env.example` to `.env` and enter the issuer, client ID and API resource.
-3. Confirm the resource-server credential in the workspace with MFA. Put its ID and value in the server environment only. In Customers, invite an inbox you control.
+2. Open **Auth → Developer → Application settings** and register a **Development** application. Use `https://localhost:3000/callback`, `https://localhost:3000/signed-out` and `https://localhost:3000/api/me`. Copy `.env.example` to `.env` and enter the issuer, client ID and API resource.
+3. Confirm the resource-server credential in the workspace with MFA. Put its ID and value in the server environment only. In **Users → All users**, invite an inbox you control.
 4. Put a trusted development TLS proxy at https://localhost:3000 forwarding to the loopback server on port 3100. Preserve the browser Origin header. Run `npm run dev`.
 5. Open `https://localhost:3000`, select **Sign in**, enter the code and call the protected API. **Refresh session** rotates the grant. **Sign out** revokes it. Revocation denies the next protected request. Use the sign-in button on the denied account page to authorize again in the same browser. When the issuer is unavailable, retry after it recovers.
 
